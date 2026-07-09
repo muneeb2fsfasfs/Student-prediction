@@ -1,3 +1,4 @@
+import os
 import streamlit as st
 import pandas as pd
 import numpy as np
@@ -210,15 +211,17 @@ def main():
 	page = st.sidebar.selectbox('Go to', ['Overview', 'Exploratory Data Analysis', 'Model Training', 'Prediction'])
 
 	uploaded_file = st.sidebar.file_uploader('Upload dataset CSV', type=['csv'])
-	default_path = r"c:\Users\LENOVO\Downloads\student_dataset.csv"
+	repo_path = os.path.join(os.path.dirname(__file__), 'student_dataset.csv')
 	df = None
 	if uploaded_file is not None:
 		df = pd.read_csv(uploaded_file)
+	elif os.path.exists(repo_path):
+		df = pd.read_csv(repo_path)
 	else:
-		df = load_data(default_path)
+		df = None
 
 	if df is None:
-		st.warning('No dataset found. Upload a CSV or place dataset at: {}'.format(default_path))
+		st.warning('No dataset found. Upload a CSV or add student_dataset.csv to the repository.')
 		st.stop()
 
 	if page == 'Overview':
